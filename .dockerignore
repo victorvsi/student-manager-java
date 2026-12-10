@@ -1,10 +1,5 @@
-target/
-.git/
-.github/
-.idea/
-.vscode/
-.claude/
-docs/
-*.md
-.env
-.env.*
+*
+!.mvn/wrapper/maven-wrapper.properties
+!mvnw
+!pom.xml
+!src/
