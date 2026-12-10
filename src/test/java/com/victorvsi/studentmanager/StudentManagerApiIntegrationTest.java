@@ -158,6 +158,14 @@ class StudentManagerApiIntegrationTest {
         .andExpect(jsonPath("$.content.length()").value(1));
   }
 
+  @Test
+  void unknownSortPropertyIsAClientError() throws Exception {
+    mockMvc
+        .perform(get("/api/students").param("sort", "doesNotExist"))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.title").value("Invalid sort property"));
+  }
+
   private long createStudent() throws Exception {
     String email = "student%d@example.com".formatted(SEQUENCE.incrementAndGet());
     return idOf(postJson("/api/students", studentJson(email)).andExpect(status().isCreated()));

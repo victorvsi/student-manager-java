@@ -6,6 +6,8 @@ import org.hibernate.exception.ConstraintViolationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.dao.DataIntegrityViolationException;
+import org.springframework.dao.InvalidDataAccessApiUsageException;
+import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
@@ -53,6 +55,23 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     log.warn("Data integrity violation on constraint {}", constraint);
     return problem(
         HttpStatus.CONFLICT, "Conflict", "The request conflicts with the current state of data");
+  }
+
+  @ExceptionHandler(PropertyReferenceException.class)
+  ProblemDetail handleInvalidSort(PropertyReferenceException ex) {
+    return problem(
+        HttpStatus.BAD_REQUEST,
+        "Invalid sort property",
+        "Unknown property '%s'".formatted(ex.getPropertyName()));
+  }
+
+  /** Spring Data may wrap an invalid sort property while translating repository exceptions. */
+  @ExceptionHandler(InvalidDataAccessApiUsageException.class)
+  ProblemDetail handleInvalidDataAccessUsage(InvalidDataAccessApiUsageException ex) {
+    if (ex.getCause() instanceof PropertyReferenceException invalidSort) {
+      return handleInvalidSort(invalidSort);
+    }
+    return handleUnexpected(ex);
   }
 
   @ExceptionHandler(Exception.class)
