@@ -39,7 +39,7 @@ Cada aluno recebe um número de matrícula gerado, é matriculado em cursos com 
 
 <p align="center"><img src="docs/media/database.png" alt="Modelo de dados: alunos, cursos, matrículas, notas e usuários" width="720"></p>
 
-```bash
+```http
 POST /api/users                       # secretaria cria a conta do professor
 POST /api/courses                     # curso JAV101 com 30 vagas
 POST /api/enrollments                 # aluno 1 no curso 1, ainda sem notas
