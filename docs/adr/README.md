@@ -8,6 +8,7 @@
 | [0002](0002-postgresql-flyway-testcontainers.md) | PostgreSQL com Flyway, testes em banco real | Aceita |
 | [0003](0003-layered-architecture-by-feature.md) | Camadas simples agrupadas por funcionalidade | Aceita |
 | [0004](0004-derived-academic-status.md) | Situação acadêmica calculada, não gravada | Aceita |
+| [0005](0005-jwt-authentication.md) | Autenticação com JWT emitido pela própria API | Aceita |
 
 ---
 

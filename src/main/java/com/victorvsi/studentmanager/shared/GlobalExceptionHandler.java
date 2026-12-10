@@ -13,6 +13,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.validation.FieldError;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
@@ -72,6 +73,13 @@ class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
       return handleInvalidSort(invalidSort);
     }
     return handleUnexpected(ex);
+  }
+
+  /** Same answer for unknown user, wrong password and disabled account: no user enumeration. */
+  @ExceptionHandler(AuthenticationException.class)
+  ProblemDetail handleAuthentication(AuthenticationException ex) {
+    return problem(
+        HttpStatus.UNAUTHORIZED, "Authentication failed", "Invalid username or password");
   }
 
   @ExceptionHandler(Exception.class)
