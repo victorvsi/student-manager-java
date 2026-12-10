@@ -31,6 +31,8 @@ class TokenService {
     var roles =
         authentication.getAuthorities().stream()
             .map(GrantedAuthority::getAuthority)
+            // Spring Security also grants non-role authorities such as FACTOR_PASSWORD.
+            .filter(authority -> authority.startsWith(ROLE_PREFIX))
             .map(authority -> authority.substring(ROLE_PREFIX.length()))
             .toList();
     var claims =

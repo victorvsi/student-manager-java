@@ -1,11 +1,15 @@
 package com.victorvsi.studentmanager;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.jayway.jsonpath.JsonPath;
+import java.nio.charset.StandardCharsets;
+import java.util.Base64;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -59,6 +63,15 @@ class AuthIntegrationTest {
     mockMvc
         .perform(get("/api/students").header(HttpHeaders.AUTHORIZATION, bearer(secretaryToken())))
         .andExpect(status().isOk());
+  }
+
+  @Test
+  void tokenCarriesOnlyTheUserRole() throws Exception {
+    String payload = secretaryToken().split("\\.")[1];
+    String claims = new String(Base64.getUrlDecoder().decode(payload), StandardCharsets.UTF_8);
+
+    List<String> roles = JsonPath.read(claims, "$.roles");
+    assertThat(roles).containsExactly("SECRETARY");
   }
 
   @Test
