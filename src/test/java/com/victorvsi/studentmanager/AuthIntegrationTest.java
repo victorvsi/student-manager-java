@@ -52,6 +52,13 @@ class AuthIntegrationTest {
   }
 
   @Test
+  void apiDocsShowLoginAsPublic() throws Exception {
+    mockMvc
+        .perform(get("/v3/api-docs"))
+        .andExpect(jsonPath("$.paths['/api/auth/login'].post.security").isEmpty());
+  }
+
+  @Test
   void wrongPasswordIsRejectedWithoutRevealingWhichFieldFailed() throws Exception {
     login(SECRETARY, "wrong-password")
         .andExpect(status().isUnauthorized())

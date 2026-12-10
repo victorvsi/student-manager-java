@@ -3,6 +3,7 @@ package com.victorvsi.studentmanager.auth;
 import com.victorvsi.studentmanager.auth.dto.LoginRequest;
 import com.victorvsi.studentmanager.auth.dto.TokenResponse;
 import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.security.SecurityRequirements;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -27,6 +28,7 @@ class AuthController {
 
   @PostMapping("/login")
   @Operation(summary = "Exchange username and password for a bearer token")
+  @SecurityRequirements
   TokenResponse login(@Valid @RequestBody LoginRequest request) {
     var authentication =
         authenticationManager.authenticate(
