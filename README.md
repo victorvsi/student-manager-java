@@ -12,8 +12,7 @@
   <img alt="CI" src="https://github.com/victorvsi/student-manager-java/actions/workflows/ci.yml/badge.svg"> -->
 </p>
 
-<!-- Demonstração: GIF ou PNG em docs/media/ (largura 720), ou vídeo .mp4 arrastado para o editor do README no GitHub.
-<p align="center"><img src="docs/media/demo.gif" alt="Student Manager em uso" width="720"></p> -->
+<p align="center"><img src="docs/media/demo.gif" alt="Professor autenticado lança a nota de uma aluna pelo Swagger UI" width="720"></p>
 
 ## Instalação
 
@@ -37,6 +36,8 @@ curl -X POST localhost:8080/api/students -H "Authorization: Bearer $TOKEN" \
 Toda rota exige um token JWT, obtido em `/api/auth/login`. A secretaria (`SECRETARY`) gerencia alunos, cursos, matrículas e usuários; o professor (`TEACHER`) lança as notas; os dois consultam tudo. A primeira conta de secretaria vem de `BOOTSTRAP_USERNAME`/`BOOTSTRAP_PASSWORD`.
 
 Cada aluno recebe um número de matrícula gerado, é matriculado em cursos com vagas limitadas e recebe notas ponderadas. A situação acadêmica é calculada a partir da média, nunca gravada, e todo erro volta no formato [Problem Details](https://www.rfc-editor.org/rfc/rfc9457).
+
+<p align="center"><img src="docs/media/database.png" alt="Modelo de dados: alunos, cursos, matrículas, notas e usuários" width="720"></p>
 
 ```bash
 POST /api/users                       # secretaria cria a conta do professor
