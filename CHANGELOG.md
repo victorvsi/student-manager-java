@@ -1,8 +1,15 @@
 # Changelog
 
-Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) e versionamento semântico.
-
-## [Não lançado]
+## [1.0.0] - 2026-12-10
 
 ### Adicionado
-- Estrutura inicial gerada pelo VictorVSI Dev Studio em 2026-12-10.
+
+- Cadastro de alunos com número de matrícula gerado e desativação.
+- Cadastro de cursos com código único e limite de vagas.
+- Matrícula de alunos em cursos, com cancelamento e conclusão.
+- Lançamento, correção e remoção de notas ponderadas.
+- Situação acadêmica por matrícula e histórico acadêmico do aluno.
+- Autenticação por token JWT, com perfis de secretaria e professor e cadastro de usuários.
+- Erros no formato Problem Details (RFC 9457).
+- Documentação OpenAPI e health check.
+- Execução com Docker Compose.

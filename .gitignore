@@ -19,3 +19,17 @@ CLAUDE.local.md
 
 # Logs
 *.log
+
+# Java / Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+*.class
+.classpath
+.project
+.settings/
+.factorypath
+*.iml
+
+# VS Code: only shared recommendations are versioned
+.vscode/*
+!.vscode/extensions.json
