@@ -1,0 +1,21 @@
+# Base VictorVSI. A stack do projeto acrescenta as próprias regras abaixo.
+
+# Segredos: nunca versionar
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# SO e editores
+Thumbs.db
+.DS_Store
+*.swp
+.idea/
+
+# Claude Code: arquivos pessoais
+CLAUDE.local.md
+.claude/settings.local.json
+
+# Logs
+*.log

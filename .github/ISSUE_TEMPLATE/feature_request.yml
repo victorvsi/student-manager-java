@@ -1,0 +1,22 @@
+name: Funcionalidade
+description: Proposta de funcionalidade nova
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problema
+      description: Que necessidade isto resolve e para quem?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposta
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Critérios de aceitação
+      placeholder: "- [ ] Dado ..., quando ..., então ..."
