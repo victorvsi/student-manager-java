@@ -44,6 +44,14 @@ class AuthIntegrationTest {
   }
 
   @Test
+  void apiDocsDeclareBearerJwtSoSwaggerUiCanAuthorize() throws Exception {
+    mockMvc
+        .perform(get("/v3/api-docs"))
+        .andExpect(jsonPath("$.components.securitySchemes.bearer-jwt.scheme").value("bearer"))
+        .andExpect(jsonPath("$.security[0].bearer-jwt").isArray());
+  }
+
+  @Test
   void wrongPasswordIsRejectedWithoutRevealingWhichFieldFailed() throws Exception {
     login(SECRETARY, "wrong-password")
         .andExpect(status().isUnauthorized())
