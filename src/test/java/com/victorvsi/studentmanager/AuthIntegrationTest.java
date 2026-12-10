@@ -131,6 +131,23 @@ class AuthIntegrationTest {
   }
 
   @Test
+  void passwordOverBcryptByteLimitIsAValidationError() throws Exception {
+    // 40 characters, but 80 bytes in UTF-8: over BCrypt's 72-byte limit.
+    String password = "é".repeat(40);
+
+    mockMvc
+        .perform(
+            post("/api/users")
+                .header(HttpHeaders.AUTHORIZATION, bearer(secretaryToken()))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(
+                    "{\"username\":\"accents\",\"password\":\"%s\",\"role\":\"TEACHER\"}"
+                        .formatted(password)))
+        .andExpect(status().isBadRequest())
+        .andExpect(jsonPath("$.errors.password").exists());
+  }
+
+  @Test
   void duplicateUsernameIsAConflict() throws Exception {
     createUser(SECRETARY, "TEACHER").andExpect(status().isConflict());
   }

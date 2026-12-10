@@ -1,5 +1,6 @@
 package com.victorvsi.studentmanager.user;
 
+import com.victorvsi.studentmanager.user.dto.MaxUtf8Bytes;
 import com.victorvsi.studentmanager.user.dto.UserRequest;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -40,10 +41,11 @@ class InitialUserBootstrap implements ApplicationRunner {
           "No users exist and BOOTSTRAP_USERNAME/BOOTSTRAP_PASSWORD are not set: nobody can log in");
       return;
     }
-    if (password.length() < UserRequest.MIN_PASSWORD_LENGTH) {
+    if (password.length() < UserRequest.MIN_PASSWORD_LENGTH
+        || !MaxUtf8Bytes.Validator.fits(password, UserRequest.BCRYPT_MAX_BYTES)) {
       throw new IllegalStateException(
-          "BOOTSTRAP_PASSWORD must have at least %d characters"
-              .formatted(UserRequest.MIN_PASSWORD_LENGTH));
+          "BOOTSTRAP_PASSWORD must have at least %d characters and at most %d bytes"
+              .formatted(UserRequest.MIN_PASSWORD_LENGTH, UserRequest.BCRYPT_MAX_BYTES));
     }
     userService.create(new UserRequest(username, password, Role.SECRETARY));
     log.info("Created initial SECRETARY user '{}'", username);
