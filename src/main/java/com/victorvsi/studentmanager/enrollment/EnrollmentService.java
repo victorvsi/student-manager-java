@@ -38,14 +38,14 @@ public class EnrollmentService {
   public EnrollmentResponse enroll(EnrollmentRequest request) {
     var student =
         studentRepository
-            .findById(request.studentId())
+            .findByIdForUpdate(request.studentId())
             .orElseThrow(() -> new ResourceNotFoundException("Student", request.studentId()));
     if (!student.isActive()) {
       throw new BusinessRuleException("An inactive student cannot enroll in courses");
     }
     var course =
         courseRepository
-            .findById(request.courseId())
+            .findByIdForUpdate(request.courseId())
             .orElseThrow(() -> new ResourceNotFoundException("Course", request.courseId()));
     if (enrollmentRepository.existsByStudentIdAndCourseIdAndStatus(
         request.studentId(), request.courseId(), EnrollmentStatus.ACTIVE)) {
@@ -66,21 +66,21 @@ public class EnrollmentService {
 
   @Transactional
   public EnrollmentResponse cancel(Long id) {
-    var enrollment = getEnrollment(id);
+    var enrollment = getEnrollmentForUpdate(id);
     enrollment.cancel(clock.instant());
     return EnrollmentResponse.from(enrollment);
   }
 
   @Transactional
   public EnrollmentResponse complete(Long id) {
-    var enrollment = getEnrollment(id);
+    var enrollment = getEnrollmentForUpdate(id);
     enrollment.complete(clock.instant());
     return EnrollmentResponse.from(enrollment);
   }
 
   @Transactional
   public EnrollmentResponse addGrade(Long enrollmentId, GradeRequest request) {
-    var enrollment = getEnrollment(enrollmentId);
+    var enrollment = getEnrollmentForUpdate(enrollmentId);
     enrollment.addGrade(request.assessment(), request.score(), request.weight());
     // Flush so the new grade gets its generated id before it is serialized.
     return EnrollmentResponse.from(enrollmentRepository.saveAndFlush(enrollment));
@@ -89,14 +89,14 @@ public class EnrollmentService {
   @Transactional
   public EnrollmentResponse changeGrade(
       Long enrollmentId, Long gradeId, GradeUpdateRequest request) {
-    var enrollment = getEnrollment(enrollmentId);
+    var enrollment = getEnrollmentForUpdate(enrollmentId);
     enrollment.changeGrade(gradeId, request.score(), request.weight());
     return EnrollmentResponse.from(enrollment);
   }
 
   @Transactional
   public void removeGrade(Long enrollmentId, Long gradeId) {
-    getEnrollment(enrollmentId).removeGrade(gradeId);
+    getEnrollmentForUpdate(enrollmentId).removeGrade(gradeId);
   }
 
   public AcademicRecordResponse academicRecord(Long studentId) {
@@ -106,6 +106,12 @@ public class EnrollmentService {
             .orElseThrow(() -> new ResourceNotFoundException("Student", studentId));
     var enrollments = enrollmentRepository.findByStudentIdOrderByEnrolledAtDesc(studentId);
     return AcademicRecordResponse.of(student, enrollments);
+  }
+
+  private Enrollment getEnrollmentForUpdate(Long id) {
+    return enrollmentRepository
+        .findByIdForUpdate(id)
+        .orElseThrow(() -> new ResourceNotFoundException("Enrollment", id));
   }
 
   private Enrollment getEnrollment(Long id) {

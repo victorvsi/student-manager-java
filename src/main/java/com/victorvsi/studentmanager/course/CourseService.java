@@ -48,9 +48,10 @@ public class CourseService {
 
   @Transactional
   public CourseResponse update(Long id, CourseUpdateRequest request) {
+    // Same lock as enrollment, so a concurrent enroll cannot slip past the new capacity.
     var course =
         courseRepository
-            .findById(id)
+            .findByIdForUpdate(id)
             .orElseThrow(() -> new ResourceNotFoundException(RESOURCE, id));
     var activeEnrollments =
         enrollmentRepository.countByCourseIdAndStatus(id, EnrollmentStatus.ACTIVE);

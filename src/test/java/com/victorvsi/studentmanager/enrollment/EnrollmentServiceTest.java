@@ -57,8 +57,8 @@ class EnrollmentServiceTest {
 
   @Test
   void enrollsActiveStudentInCourseWithFreeSeats() {
-    when(studentRepository.findById(STUDENT_ID)).thenReturn(Optional.of(student));
-    when(courseRepository.findById(COURSE_ID)).thenReturn(Optional.of(course));
+    when(studentRepository.findByIdForUpdate(STUDENT_ID)).thenReturn(Optional.of(student));
+    when(courseRepository.findByIdForUpdate(COURSE_ID)).thenReturn(Optional.of(course));
     when(enrollmentRepository.countByCourseIdAndStatus(COURSE_ID, EnrollmentStatus.ACTIVE))
         .thenReturn(1L);
     when(enrollmentRepository.save(any(Enrollment.class))).thenAnswer(call -> call.getArgument(0));
@@ -72,7 +72,7 @@ class EnrollmentServiceTest {
 
   @Test
   void rejectsUnknownStudent() {
-    when(studentRepository.findById(STUDENT_ID)).thenReturn(Optional.empty());
+    when(studentRepository.findByIdForUpdate(STUDENT_ID)).thenReturn(Optional.empty());
 
     assertThatThrownBy(() -> service.enroll(REQUEST)).isInstanceOf(ResourceNotFoundException.class);
   }
@@ -80,7 +80,7 @@ class EnrollmentServiceTest {
   @Test
   void rejectsInactiveStudent() {
     student.deactivate();
-    when(studentRepository.findById(STUDENT_ID)).thenReturn(Optional.of(student));
+    when(studentRepository.findByIdForUpdate(STUDENT_ID)).thenReturn(Optional.of(student));
 
     assertThatThrownBy(() -> service.enroll(REQUEST))
         .isInstanceOf(BusinessRuleException.class)
@@ -90,8 +90,8 @@ class EnrollmentServiceTest {
 
   @Test
   void rejectsSecondActiveEnrollmentInSameCourse() {
-    when(studentRepository.findById(STUDENT_ID)).thenReturn(Optional.of(student));
-    when(courseRepository.findById(COURSE_ID)).thenReturn(Optional.of(course));
+    when(studentRepository.findByIdForUpdate(STUDENT_ID)).thenReturn(Optional.of(student));
+    when(courseRepository.findByIdForUpdate(COURSE_ID)).thenReturn(Optional.of(course));
     when(enrollmentRepository.existsByStudentIdAndCourseIdAndStatus(
             STUDENT_ID, COURSE_ID, EnrollmentStatus.ACTIVE))
         .thenReturn(true);
@@ -101,8 +101,8 @@ class EnrollmentServiceTest {
 
   @Test
   void rejectsEnrollmentWhenCourseIsFull() {
-    when(studentRepository.findById(STUDENT_ID)).thenReturn(Optional.of(student));
-    when(courseRepository.findById(COURSE_ID)).thenReturn(Optional.of(course));
+    when(studentRepository.findByIdForUpdate(STUDENT_ID)).thenReturn(Optional.of(student));
+    when(courseRepository.findByIdForUpdate(COURSE_ID)).thenReturn(Optional.of(course));
     when(enrollmentRepository.countByCourseIdAndStatus(COURSE_ID, EnrollmentStatus.ACTIVE))
         .thenReturn(2L);
 

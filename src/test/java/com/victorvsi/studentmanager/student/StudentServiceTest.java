@@ -66,7 +66,7 @@ class StudentServiceTest {
   void rejectsDeactivationWhileStudentHasActiveEnrollments() {
     var student =
         new Student("2026000001", "Ana", "ana@example.com", LocalDate.of(2000, 1, 1), NOW);
-    when(studentRepository.findById(1L)).thenReturn(Optional.of(student));
+    when(studentRepository.findByIdForUpdate(1L)).thenReturn(Optional.of(student));
     when(enrollmentRepository.existsByStudentIdAndStatus(1L, EnrollmentStatus.ACTIVE))
         .thenReturn(true);
 

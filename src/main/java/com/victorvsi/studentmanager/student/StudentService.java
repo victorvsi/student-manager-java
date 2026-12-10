@@ -72,7 +72,7 @@ public class StudentService {
   public void deactivate(Long id) {
     var student =
         studentRepository
-            .findById(id)
+            .findByIdForUpdate(id)
             .orElseThrow(() -> new ResourceNotFoundException(RESOURCE, id));
     if (enrollmentRepository.existsByStudentIdAndStatus(id, EnrollmentStatus.ACTIVE)) {
       throw new BusinessRuleException(

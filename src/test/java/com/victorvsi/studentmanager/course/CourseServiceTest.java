@@ -54,7 +54,7 @@ class CourseServiceTest {
 
   @Test
   void rejectsCapacityBelowActiveEnrollments() {
-    when(courseRepository.findById(1L))
+    when(courseRepository.findByIdForUpdate(1L))
         .thenReturn(Optional.of(new Course("JAV101", "Java Fundamentals", 60, 30)));
     when(enrollmentRepository.countByCourseIdAndStatus(1L, EnrollmentStatus.ACTIVE))
         .thenReturn(10L);
